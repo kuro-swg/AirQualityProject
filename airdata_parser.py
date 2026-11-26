@@ -1,84 +1,84 @@
-
 import re
-from pathlib import Path
 import time
+from pathlib import Path
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait, Select
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 URL = "https://airdata.kz/ru/"
 
-driver = webdriver.Firefox()
 
-try:
-    driver.get(URL)
+def main():
+    driver = webdriver.Firefox()
 
-    WebDriverWait(driver, 20).until(
-        lambda d: len(d.find_elements(By.TAG_NAME, "body")) > 0
-    )
+    try:
+        driver.set_page_load_timeout(30)
+        driver.get(URL)
 
-    # Даём динамическому календарю загрузиться
-    time.sleep(3)
+        WebDriverWait(driver, 20).until(
+            lambda d: len(d.find_elements(By.TAG_NAME, "body")) > 0
+        )
 
-    print("Заголовок:", driver.title)
+        # Даём динамическому календарю загрузиться
+        time.sleep(3)
 
-    # Исследуем выпадающие списки
-    selects = driver.find_elements(By.TAG_NAME, "select")
-    print("\nНайдено списков:", len(selects))
+        print("Заголовок:", driver.title)
 
-    for element in selects:
-        dropdown = Select(element)
-        options = [
-            option.text.strip()
-            for option in dropdown.options
-        ]
+        selects = driver.find_elements(By.TAG_NAME, "select")
+        print("\nНайдено списков:", len(selects))
 
-        print("Варианты:", options[:30])
+        for element in selects:
+            dropdown = Select(element)
+            options = [option.text.strip() for option in dropdown.options]
 
-        # Выбираем Алматы, если он есть
-        for option in options:
-            if option.lower() in ("almaty", "алматы"):
-                dropdown.select_by_visible_text(option)
-                break
+            print("Варианты:", options[:30])
 
-        if "2026" in options:
-            dropdown.select_by_visible_text("2026")
+            # Выбираем Алматы, если он есть
+            for option in options:
+                if option.lower() in ("almaty", "алматы"):
+                    dropdown.select_by_visible_text(option)
+                    break
 
-    time.sleep(3)
+            if "2026" in options:
+                dropdown.select_by_visible_text("2026")
 
-    # Ищем элементы календаря с датами
-    elements = driver.find_elements(
-        By.CSS_SELECTOR,
-        "[title], [aria-label], [data-date], time"
-    )
+        time.sleep(3)
 
-    print("\nЭлементов с атрибутами:", len(elements))
+        # Ищем элементы календаря с датами
+        elements = driver.find_elements(
+            By.CSS_SELECTOR, "[title], [aria-label], [data-date], time"
+        )
 
-    found = 0
+        print("\nЭлементов с атрибутами:", len(elements))
 
-    for element in elements:
-        attributes = {
-            "title": element.get_attribute("title"),
-            "aria-label": element.get_attribute("aria-label"),
-            "data-date": element.get_attribute("data-date"),
-            "text": element.text.strip()
-        }
+        found = 0
 
-        content = str(attributes)
+        for element in elements:
+            attributes = {
+                "title": element.get_attribute("title"),
+                "aria-label": element.get_attribute("aria-label"),
+                "data-date": element.get_attribute("data-date"),
+                "text": element.text.strip(),
+            }
 
-        if re.search(r"2026-10|октя|october", content, re.I):
-            print("\nНАЙДЕНА ДАТА:")
-            print(attributes)
-            print(element.get_attribute("outerHTML")[:500])
-            found += 1
+            content = str(attributes)
 
-    print("\nНайдено подходящих элементов:", found)
+            if re.search(r"2026-10|октя|october", content, re.IGNORECASE):
+                print("\nНАЙДЕНА ДАТА:")
+                print(attributes)
+                print(element.get_attribute("outerHTML")[:500])
+                found += 1
 
-    debug = Path(__file__).resolve().parent / "debug"
-    debug.mkdir(exist_ok=True)
-    driver.save_screenshot(str(debug / "airdata_debug.png"))
+        print("\nНайдено подходящих элементов:", found)
 
-finally:
-    driver.quit()
-    
+        debug = Path(__file__).resolve().parent / "debug"
+        debug.mkdir(exist_ok=True)
+        driver.save_screenshot(str(debug / "airdata_debug.png"))
+
+    finally:
+        driver.quit()
+
+
+if __name__ == "__main__":
+    main()

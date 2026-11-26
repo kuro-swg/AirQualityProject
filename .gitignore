@@ -2,3 +2,11 @@ __pycache__/
 *.py[cod]
 .venv/
 debug/
+*.csv.lock
+*.aqtmp
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.ruff_cache/
