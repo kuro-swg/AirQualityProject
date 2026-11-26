@@ -1,0 +1,22 @@
+﻿issued_on,date,target,prediction,error_band_low,error_band_high,backtest_n_at_lead,method,last_observation,lead_days,source
+2026-11-09,2026-11-10,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,10,CERNS
+2026-11-09,2026-11-11,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,11,CERNS
+2026-11-09,2026-11-12,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,12,CERNS
+2026-11-09,2026-11-13,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,13,CERNS
+2026-11-09,2026-11-14,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,14,CERNS
+2026-11-09,2026-11-15,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,15,CERNS
+2026-11-09,2026-11-16,pm25_ug_m3,33.3,,,0,persistence,2026-10-31,16,CERNS
+2026-11-09,2026-11-10,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,10,CERNS
+2026-11-09,2026-11-11,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,11,CERNS
+2026-11-09,2026-11-12,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,12,CERNS
+2026-11-09,2026-11-13,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,13,CERNS
+2026-11-09,2026-11-14,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,14,CERNS
+2026-11-09,2026-11-15,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,15,CERNS
+2026-11-09,2026-11-16,pm10_ug_m3,54.8,,,0,persistence,2026-10-31,16,CERNS
+2026-11-09,2026-11-10,precipitation_mm,0.0,0.0,0.0,10,persistence,2026-10-31,10,Pogoda i Klimat
+2026-11-09,2026-11-11,precipitation_mm,0.0,0.0,4.69999999999999,10,persistence,2026-10-31,11,Pogoda i Klimat
+2026-11-09,2026-11-12,precipitation_mm,0.0,0.0,4.0,10,persistence,2026-10-31,12,Pogoda i Klimat
+2026-11-09,2026-11-13,precipitation_mm,0.0,0.0,0.05999999999999978,10,persistence,2026-10-31,13,Pogoda i Klimat
+2026-11-09,2026-11-14,precipitation_mm,0.0,0.0,0.0,10,persistence,2026-10-31,14,Pogoda i Klimat
+2026-11-09,2026-11-15,precipitation_mm,0.0,0.0,0.4999999999999982,10,persistence,2026-10-31,15,Pogoda i Klimat
+2026-11-09,2026-11-16,precipitation_mm,0.0,0.0,0.0,10,persistence,2026-10-31,16,Pogoda i Klimat
